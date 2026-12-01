@@ -9,82 +9,57 @@
 <body>
     <header>
         <div class="top-header">
-            <div class="hamburger" onclick="toggleMenu()">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
+            <button class="hamburger" type="button" aria-label="Toggle navigation" aria-controls="nav-menu" aria-expanded="false" onclick="toggleMenu()">
+                <span></span><span></span><span></span>
+            </button>
             <h1>Events</h1>
         </div>
-        <div class="header-logo">
-        <img src="logo.jpg" alt="RCCG LOGO" class="imag">
-        </div>
+        <img src="logo.jpg" alt="RCCG logo" class="imag">
     </header>
-    <nav id="nav-menu" class="nav-menu">
+
+    <nav id="nav-menu" class="nav-menu" aria-label="Main navigation">
         <ul>
-            <li><a href="events.html">Events</a></li>
+            <li><a href="events.html" aria-current="page">Events</a></li>
             <li><a href="sunday-school.html">Sunday School</a></li>
             <li><a href="study-guide.html">Study Guide</a></li>
-            <li><a href="counselling.html"> Guilding And Counselling</a></li>
+            <li><a href="Counseling.html">Guidance and Counseling</a></li>
             <li><a href="index.html">Home</a></li>
         </ul>
     </nav>
+
     <main>
         <div class="container">
             <section class="live-section">
-                <h2>Live Events</h2>
-              <div class="live-content">
-  <iframe 
-    width="120" 
-    height="100" 
-    src="https://livepush.io/embed/em5b26bKX7ZN7c3D0?lowLatency=1" 
-    frameborder="0" 
-    allowfullscreen>
-  </iframe>
-  <p class="live-status">🔴 LIVE NOW</p>
-</div>
+                <h2>Live Stream</h2>
+                <div class="live-content">
+                    <iframe src="https://livepush.io/embed/em5b26bKX7ZN7c3D0?lowLatency=1" title="RCCG live stream" allowfullscreen loading="lazy"></iframe>
+                    <p class="live-status">Check the stream for current broadcast status</p>
+                </div>
             </section>
+
             <section class="event-section">
                 <h2>Past Events</h2>
-                <div class="event-content">
-                    <div class="videos">
-                        <h3>Videos</h3>
-                        <div class="video">
-                            <iframe width="200" height="150" src="Belive 26.mp4" frameborder="0" allowfullscreen></iframe>
-                        </div>
-                        <div class="video">
-                            <iframe width="200" height="150" src="Belive 26.mp4" frameborder="0" allowfullscreen></iframe>
-                        </div>
-                        <div class="video">
-                            <iframe width="200" height="150" src="Belive 26.mp4" frameborder="0" allowfullscreen></iframe>
-                        </div>
+                <div class="videos">
+                    <div class="video">
+                        <video controls preload="metadata">
+                            <source src="Belive%2026.mp4" type="video/mp4">
+                            Your browser does not support the video element.
+                        </video>
                     </div>
                 </div>
             </section>
-       
-            <div class="photos-events"> 
+
+            <section class="photos-events">
                 <div class="photo-event">
-                    <div class="belive"> </div>
-                    <h3>JUST 1 MONTH TO GO!🥳❤🔥
-
-Believe’25 we experienced the Wonders Of His Light!
-Believe’26 we are about to seek and see the Face of God!
-
-Join us for a evening of worship at RCCG Mega chapel of Glory on 18th of January,2026 by 3pm for BWAC’26
-
-Kindly be a volunteer via👇
-https://docs.google.com/forms/d/e/ br1FAIpQLSdVgZw8M <br>vr8xtK <br>LbgPh80it2HozFuJMctkuzZEGQd-0egLdcQ/viewform?usp=header
-
-Kindly register for the program via👇
-https://tinyurl.com/Bwac2026
-
-Kindly join the PR group via:
-https://chat.whatsapp.com/DQrKeoh6zN <br> 3HLdiuyPw2w5?mode=wwt
-
-TellAFriendToTellAFriend👯
-#BelieveWorship26  #TheFaceOfGod #Anticipate</h3>
+                    <div class="belive" role="img" aria-label="Believe 2026 event image"></div>
+                    <h3>Believe Worship 2026 — The Face of God</h3>
+                    <p>RCCG Mega Chapel of Glory<br>January 18, 2026 at 3:00 PM</p>
+                    <p>
+                        <a href="https://tinyurl.com/Bwac2026" target="_blank" rel="noopener noreferrer">Register for the program</a>
+                    </p>
                 </div>
-            </div>
+            </section>
+        </div>
     </main>
 
     <script src="script.js"></script>

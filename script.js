@@ -1,36 +1,75 @@
+let navMenu;
+
 function toggleMenu() {
-    var menu = document.getElementById('nav-menu');
-    if (menu.style.display === 'block') {
-        menu.style.display = 'none';
-    } else {
-        menu.style.display = 'block';
-    }
+    navMenu = navMenu || document.getElementById('nav-menu');
+    const button = document.querySelector('.hamburger');
+    if (!navMenu) return;
+
+    const open = navMenu.classList.toggle('active');
+    if (button) button.setAttribute('aria-expanded', String(open));
 }
 
-// Modal functionality
-var modal = document.getElementById('random-modal');
-var closeBtn = document.getElementsByClassName('close')[0];
+function closeMenu() {
+    navMenu = navMenu || document.getElementById('nav-menu');
+    const button = document.querySelector('.hamburger');
+    if (navMenu) navMenu.classList.remove('active');
+    if (button) button.setAttribute('aria-expanded', 'false');
+}
+
+window.addEventListener('resize', () => {
+    if (window.innerWidth >= 768) closeMenu();
+});
+
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeMenu();
+});
+
+const modal = document.getElementById('random-modal');
+const closeBtn = modal ? modal.querySelector('.close') : null;
+
+function closeModal() {
+    if (modal) modal.style.display = 'none';
+}
 
 if (closeBtn) {
-    closeBtn.onclick = function() {
-        modal.style.display = 'none';
-        scheduleNextModal();
-    }
+    closeBtn.addEventListener('click', closeModal);
 }
 
-window.onclick = function(event) {
-    if (event.target == modal) {
-        modal.style.display = 'none';
-        scheduleNextModal();
-    }
+if (modal) {
+    window.addEventListener('click', (event) => {
+        if (event.target === modal) closeModal();
+    });
 }
 
-function scheduleNextModal() {
-    var randomTime = Math.random() * 30000 + 10000; // Random time between 10-40 seconds
-    setTimeout(function() {
-        modal.style.display = 'flex';
-    }, randomTime);
-}
+const faqQuestions = document.querySelectorAll('.faq-question');
+faqQuestions.forEach((question) => {
+    question.addEventListener('click', () => {
+        const answer = question.nextElementSibling;
+        if (!answer) return;
+        const open = answer.classList.toggle('open');
+        question.setAttribute('aria-expanded', String(open));
+    });
+});
 
-// Start the first modal after page load
-scheduleNextModal();
+const counselingForm = document.querySelector('.request-form form');
+if (counselingForm) {
+    counselingForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        let valid = true;
+
+        counselingForm.querySelectorAll('[required]').forEach((field) => {
+            if (!field.value.trim()) {
+                valid = false;
+                field.setAttribute('aria-invalid', 'true');
+            } else {
+                field.removeAttribute('aria-invalid');
+            }
+        });
+
+        const status = document.getElementById('form-status');
+        if (!status) return;
+        status.textContent = valid
+            ? 'Your details are ready. Please contact the ministry team to complete your request.'
+            : 'Please complete all required fields.';
+    });
+}
