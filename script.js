@@ -40,36 +40,3 @@ if (modal) {
         if (event.target === modal) closeModal();
     });
 }
-
-const faqQuestions = document.querySelectorAll('.faq-question');
-faqQuestions.forEach((question) => {
-    question.addEventListener('click', () => {
-        const answer = question.nextElementSibling;
-        if (!answer) return;
-        const open = answer.classList.toggle('open');
-        question.setAttribute('aria-expanded', String(open));
-    });
-});
-
-const counselingForm = document.querySelector('.request-form form');
-if (counselingForm) {
-    counselingForm.addEventListener('submit', (event) => {
-        event.preventDefault();
-        let valid = true;
-
-        counselingForm.querySelectorAll('[required]').forEach((field) => {
-            if (!field.value.trim()) {
-                valid = false;
-                field.setAttribute('aria-invalid', 'true');
-            } else {
-                field.removeAttribute('aria-invalid');
-            }
-        });
-
-        const status = document.getElementById('form-status');
-        if (!status) return;
-        status.textContent = valid
-            ? 'Your details are ready. Please contact the ministry team to complete your request.'
-            : 'Please complete all required fields.';
-    });
-}
